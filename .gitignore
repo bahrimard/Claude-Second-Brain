@@ -1,0 +1,18 @@
+# Paket hasil build (bangun ulang dengan bangun-paket.py bila perlu)
+dist/
+
+# Cache Python dan artefak Windows
+__pycache__/
+*.pyc
+desktop.ini
+*Zone.Identifier
+
+# Artefak lokal kit (sudah juga ada di kit/knowledge/.gitignore)
+kit/knowledge/graph/
+kit/knowledge/.identitas
+kit/knowledge/COST.md
+kit/knowledge/COST-lama.md
+kit/knowledge/.abaikan
+
+# Data pengukuran pribadi
+uji-data/

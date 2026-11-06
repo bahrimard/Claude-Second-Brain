@@ -1,0 +1,17 @@
+{
+  "keterangan": "Pertanyaan tetap untuk mengukur retrieval jalur tanya (FTS). Harap = nama catatan yang seharusnya masuk tiga teratas. Dipakai test_kit.py. Tambah pertanyaan bila ada catatan baru yang penting; jangan mengubah harap hanya agar tes lulus.",
+  "item": [
+    {"tanya": "keamanan sisi klien frontend", "harap": "Frontend - keamanan di sisi klien"},
+    {"tanya": "Core Web Vitals performa frontend", "harap": "Frontend - performa dan Core Web Vitals"},
+    {"tanya": "strategi tes UI end-to-end", "harap": ["Frontend - strategi tes UI", "Test automation - UI dan end-to-end"]},
+    {"tanya": "WCAG aksesibilitas", "harap": "Aksesibilitas - WCAG 2.2 untuk desain dan kode"},
+    {"tanya": "idempotensi uang ledger", "harap": "Payment - idempotensi dan konsistensi untuk uang"},
+    {"tanya": "kontrol fraud limit transaksi pembayaran", "harap": "Payment - kontrol fraud risiko dan limit transaksi"},
+    {"tanya": "Conventional Commits branching", "harap": "Version control - branching Conventional Commits konfirmasi dan konflik"},
+    {"tanya": "uji flaky paralelisasi CI", "harap": "Test automation - CI pipeline paralelisasi retry dan pengelolaan uji flaky"},
+    {"tanya": "estimasi effort pengujian three point", "harap": "Estimasi effort durasi dan biaya pengujian"},
+    {"tanya": "risk-based testing QA Lead", "harap": "Risk-based testing untuk QA Lead"},
+    {"tanya": "ISO 27001 Annex A kontrol", "harap": "ISO 27001 2022 Annex A kontrol"},
+    {"tanya": "SLO alert postmortem observabilitas", "harap": "SRE dan observabilitas (SLI SLO alert postmortem)"}
+  ]
+}

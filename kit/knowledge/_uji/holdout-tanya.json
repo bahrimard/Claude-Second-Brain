@@ -1,0 +1,17 @@
+{
+  "keterangan": "Pertanyaan HOLDOUT: belum dipakai untuk menyetel urutan tanya. Jangan mengubah algoritma tanya agar set ini lulus; bila meleset, catat dan biarkan. Harap = nama catatan yang seharusnya masuk tiga teratas.",
+  "item": [
+    {"tanya": "Kubernetes probe requests limits RBAC", "harap": "DevOps - Kubernetes objek inti keamanan dan kapan jangan dipakai"},
+    {"tanya": "Terraform state drift modul", "harap": "DevOps - Infrastructure as Code state modul dan drift"},
+    {"tanya": "landing zone IAM VPC biaya akun cloud", "harap": "DevOps - fondasi cloud landing zone IAM jaringan dan biaya"},
+    {"tanya": "SBOM tanda tangan image registry", "harap": "DevOps - container OCI image registry dan hardening"},
+    {"tanya": "desain ledger jurnal append-only", "harap": "Payment - desain ledger double-entry append-only"},
+    {"tanya": "rekonsiliasi settlement selisih tiga arah", "harap": "Payment - rekonsiliasi tiga arah dan penyelesaian (settlement)"},
+    {"tanya": "sengketa refund chargeback", "harap": "Payment - sengketa refund reversal dan chargeback"},
+    {"tanya": "bukti sampling kertas kerja audit", "harap": "Audit TI - bukti prosedur sampling dan kertas kerja"},
+    {"tanya": "metrik DORA deployment frequency lead time", "harap": "DevOps - platform engineering metrik DORA dan jalur emas"},
+    {"tanya": "tag rilis SemVer hotfix", "harap": "Git - integrasi CI-CD tag rilis SemVer dan hotfix"},
+    {"tanya": "monorepo submodule LFS aset biner", "harap": "Git - monorepo submodule LFS repo besar dan aset biner"},
+    {"tanya": "kontrak API contract-first", "harap": "Sistem analis - kontrak API contract-first"}
+  ]
+}
