@@ -16,3 +16,6 @@ kit/knowledge/.abaikan
 
 # Data pengukuran pribadi
 uji-data/
+
+# Repo lain yang disimpan di area (punya git sendiri)
+kit/knowledge/02-areas/_repos/
