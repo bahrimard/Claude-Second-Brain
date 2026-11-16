@@ -1,9 +1,9 @@
 # ADR-0001: Strategi branching dan format commit
 
 ## Inti
-- **Status**: usulan. Belum disetujui pemilik; belum menjadi keputusan (RULES H10). Diusulkan oleh asisten pada 6 November 2026, keputusan ada di pemilik repo.
+- **Status**: disetujui pemilik repo (Mardiansyah Bahri) pada 16 November 2026. Diusulkan oleh asisten pada 6 November 2026 (RULES H10).
 - **Konteks**: repo ini berisi kit boilerplate dengan satu pemilik. Belum ada CI, belum ada rilis berversi ganda, dan perubahan biasanya kecil (satu skillset, satu aturan, atau satu perbaikan). Commit pertama (`15b875c`) sudah masuk langsung ke `main` karena repo remote masih kosong; itu pengecualian sekali, dan keputusan ini berlaku sejak commit berikutnya.
-- **Keputusan usulan**: GitHub Flow. `main` selalu dalam kondisi siap pakai. Perubahan dikerjakan di branch pendek dengan nama `jenis/ringkasan-singkat` (mis. `feat/skillset-x`, `fix/link-putus`, `docs/adr-xxxx`), lalu digabung ke `main` lewat merge request. Format commit mengikuti Conventional Commits tanpa atribusi Claude atau asisten lain (RULES H17).
+- **Keputusan**: GitHub Flow. `main` selalu dalam kondisi siap pakai. Perubahan dikerjakan di branch pendek dengan nama `jenis/ringkasan-singkat` (mis. `feat/skillset-x`, `fix/link-putus`, `docs/adr-xxxx`), lalu digabung ke `main` lewat merge request. Format commit mengikuti Conventional Commits tanpa atribusi Claude atau asisten lain (RULES H17).
 - **Perlindungan `main` (usulan)**: tanpa push langsung, merge request wajib, tanpa force push. Persetujuan reviewer dan CI menyusul ketika repo punya CI.
 
 ## Konsekuensi
