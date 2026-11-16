@@ -5,7 +5,7 @@ title: Git - protokol asisten: konfirmasi, awal sesi, dan laporan konflik
 type: method
 status: aktif
 source: rekomendasi
-updated: 2026-11-03
+updated: 2026-11-16
 summary: Cara asisten menjalankan RULES H17 sampai H19 dalam sesi: templat awal sesi, konfirmasi commit, push, dan MR, laporan konflik dengan opsi dan rekomendasi, penolakan push, dan hal yang tidak pernah dilakukan.
 part_of: [Git management]
 relates: [Version control - branching Conventional Commits konfirmasi dan konflik, Git - kebersihan riwayat merge rebase dan konflik, Git - perintah menurut tugas membatalkan dan memulihkan, Git - keamanan repo - secret rantai pasok tanda tangan dan cadangan, Git - review MR kolaborasi dan dokumen kontribusi]
@@ -17,8 +17,15 @@ relates: [Version control - branching Conventional Commits konfirmasi dan konfli
 - **Pesan commit dan deskripsi MR bebas atribusi asisten** (H17): tanpa Co-Authored-By, tanpa "Generated with", tanpa penyebutan Claude. Hapus bila alat menambahkannya.
 - **Rekomendasi terbaik di urutan pertama** untuk setiap opsi, dengan alasan dan risikonya.
 - **Pagar permission di `.claude/settings.json` hanya jaring kedua**; aturan tetap berlaku walau pagar tidak aktif atau mode otomatis menyala.
+- **Sebelum aksi pertama** (bagian 0): baca konvensi repo (log, branch, `docs/adr/`) dan cek identitas git; kosong berarti tanya, bukan menyetel.
 
 ## Detail
+### 0. Sebelum aksi git pertama di sesi: konvensi dan identitas
+- **Konvensi repo**: `git log --oneline`, `git branch -a`, `docs/adr/`, `CONTRIBUTING`, README. Strategi yang sudah ada (penamaan branch, format commit) diikuti; kit hanya mengusulkan ADR bila belum ada. Nama branch dan format commit ditentukan **sebelum** membuat branch pertama, bukan sesudahnya.
+- **Identitas git**: `git config user.name` dan `git config user.email`. Bila kosong, commit gagal dengan "Author identity unknown": tanyakan nama dan email ke pemilik. Atas izin pemilik, pakai `git -c user.name=... -c user.email=... commit` per perintah; menyetel `git config` butuh izin tersendiri.
+- **Folder kerja**: sesi harus dibuka dari akar proyek agar CLAUDE.md, hook, dan pagar izin aktif. Bila tidak, baca `Memakai kit dari folder lain` dan anggap semua aksi wajib konfirmasi.
+- **Catatan aturan dibaca utuh**: jangan memotong keluaran `tanya` atau `read` dengan `head`; bagian yang terpotong bisa memuat tabel penamaan atau aturan penentu.
+
 ### 1. Awal sesi (sebelum mengubah apa pun)
 Langkah: periksa apakah repo Git, branch aktif, remote; `status`; `fetch`; lalu `pull` ke branch kerja sesuai strategi (umumnya fast-forward saja atau rebase sesuai ADR).
 

@@ -65,6 +65,8 @@ python3 knowledge/cost.py top               # pertanyaan termahal (angka nyata)
 python3 knowledge/cost.py nodes             # catatan paling banyak makan token baca
 ```
 
+Sebelum aksi yang berefek samping (git, database produksi, deploy, hapus), Claude membaca tabel "Pra-aksi" di `knowledge/_panduan/Peta skillset.md` dan konvensi repo (`git log`, `docs/adr/`), lalu menunggu konfirmasimu. **Buka Claude Code dari akar proyek**: dari folder lain, CLAUDE.md, hook, dan pagar izin tidak termuat (lihat `knowledge/_panduan/Memakai kit dari folder lain.md`). Memori awal Claude ada di `knowledge/_panduan/Memori awal Claude.md`.
+
 Langkah lengkap, pola prompt siap tempel, cara baca biaya token, dan pemecahan masalah ada di **[HOWTO.md](HOWTO.md)**.
 
 ## Isi

@@ -143,6 +143,7 @@ Jangan membaca `COST.md` mentah (H14), selalu lewat `cost.py`. Token per pertany
 | Gejala | Penyebab dan solusi |
 |---|---|
 | Claude tidak menawarkan init di sesi pertama | Folder belum dipercayai (hook tidak jalan, jadi Claude tidak menerima instruksi apa pun), `.claude/settings.json` atau `.claude/pyrun.sh` tidak ikut tersalin (lupa `/.`), atau tidak ada Python 3 yang berfungsi (lihat 2.5). Jalankan `sh .claude/pyrun.sh init.py` manual; bila itu mencetak "Python 3 tidak ditemukan", pasang Python dulu. |
+| Claude tidak menyapa dengan kode pemilik, tidak menawarkan init, atau `git commit` dan `push` tidak memicu pertanyaan izin | Sesi dibuka dari folder lain, jadi CLAUDE.md, hook, dan `permissions.ask` kit tidak termuat. Buka Claude Code dari akar proyek, atau ikuti `knowledge/_panduan/Memakai kit dari folder lain.md`. |
 | Perintah `python3` mencetak "Python was not found" (Windows) | Itu stub Microsoft Store. Pakai `python`, `py -3`, atau `sh .claude/pyrun.sh`, lihat 2.5. |
 | `cost.py summary` bilang belum ada data | Hook Stop belum jalan. Jalankan `python3 knowledge/cost.py sync` manual, lalu cek `.claude/settings.json` ada dan Python 3 ada di PATH. |
 | `sync` mencatat 0 turn | Folder proyek berpindah atau diganti nama. `cost.py` mencari transkrip berdasar path folder. |
@@ -161,4 +162,6 @@ Jangan membaca `COST.md` mentah (H14), selalu lewat `cost.py`. Token per pertany
 - Subagen dan sesi di luar folder proyek tidak tercatat di biaya token, kecuali lewat `sync --dari`. Modus ditentukan dari folder transkrip, jadi turn di dalam vault tanpa `brain.py` tercatat `sb`; bandingkan modus hanya untuk pertanyaan yang sama. `.abaikan` dan `COST-lama.md` tidak masuk Git maupun paket. Turn terakhir bisa belum final sampai sync berikutnya.
 - Hook SessionStart tidak menjalankan `init.py`. Dia hanya menitipkan instruksi ke Claude, yang menawarkan dulu dan baru menjalankan setelah kamu setuju. Instruksi ini bergantung pada kepatuhan Claude, bukan pengaman teknis: yang mencegah `init.py` jalan tanpa persetujuan adalah instruksinya, bukan sistem.
 - Hook memakai `$CLAUDE_PROJECT_DIR` dan `sh`. Bila tidak jalan di lingkunganmu, `cost.py sync` manual cukup (H14). Hook gagal diam-diam (`|| true`): bila `cost.py summary` kosong, jalankan peluncurnya langsung untuk melihat pesan errornya.
+- CLAUDE.md, hook, dan pagar izin hanya aktif bila Claude Code dibuka dari akar proyek. Dari folder lain tidak satu pun termuat dan Claude tidak diberi tahu; aturan RULES tetap berlaku, tetapi tidak ada pengaman teknis (lihat `knowledge/_panduan/Memakai kit dari folder lain.md`).
+- Memori Claude (`MEMORY.md`) bersifat lokal per mesin dan per folder proyek, tidak ikut Git maupun paket. Kit hanya menyediakan seed di `knowledge/_panduan/Memori awal Claude.md`; Claude menawarkan pemasangannya dan menunggu persetujuanmu.
 - Kit ini baru diuji dengan transkrip sintetis dan perintah hook dijalankan langsung, belum di sesi Claude Code asli di proyek baru.

@@ -5,6 +5,7 @@
 ## Inti
 - Skillset disimpan sebagai catatan graf di `03-resources`, satu folder `R-n-KODE` per bidang, dibaca lewat alur H1 (`tanya`, lalu `read --section`). `brief` menampilkan **ringkasan folder** (hub) saja; isi folder dilihat lewat `ctx NAMA RINGKASAN`.
 - **Pilih hub dari jenis tugas** (tabel di bawah), lalu baca catatan anggotanya yang relevan, bukan seluruh hub.
+- **Aksi berefek samping** (git, database produksi, deploy, hapus, kirim keluar) selalu lewat tabel **Pra-aksi** di bawah dulu, apa pun hubnya.
 - **Keputusan arsitektur** ditulis sebagai ADR berstatus usulan; pemilik yang menyetujui (H10).
 - **Regulasi** (PDP, BI untuk PJP, OJK dan perbankan) ada di folder resource `Regulasi PDP ITE dan PSTE`, `Regulasi Bank Indonesia untuk PJP`, dan `Regulasi perbankan OJK`, dipetakan lintas folder di `Pemetaan regulasi ke standar dan metode`. Jangan mengutip regulasi dari ingatan; kutip hanya dari catatan bertipe regulation dengan `verified` berupa tanggal, dan sebut statusnya. Catatan `verified: belum` belum boleh dikutip sebagai fakta berpasal.
 - **Istilah berubah**: "PJP Kategori 1/2/3" (aturan BI lama) sejak 31 Maret 2026 menjadi **paket aktivitas PJP 1 (1A/1B), 2, 3** di aturan baru; baca `Regulasi Bank Indonesia untuk PJP`.
@@ -12,6 +13,26 @@
 - **Standar berlisensi** (ISO, ITIL, PMBOK, BABOK) hanya ringkasan dengan kata sendiri dan bertanda `verified: belum`: bukan pengganti dokumen resmi.
 - **Prioritas ITSM** (bawaan kit, usulan): regulasi wajib dan utama, lalu standar (ISO sesuai bidang) sebagai nilai tambah dan daya saing, lalu best practice (ITIL 4) nice to have. Baca `Urutan prioritas ITSM - regulasi standar best practice`; untuk bidang lain belum dikonfirmasi.
 - **Istilah dipakai dengan tepat**: lihat `Glosarium istilah yang mirip tapi beda` (mis. komprehensif lawan holistik).
+
+## Cara memakai peta ini
+1. **Cocokkan tugas ke satu hub** di tabel "Tugas lawan hub". Bila tidak ada baris yang cocok, jalankan `brain.py find KATA` lalu `ctx`.
+2. **Baca kolom "Mulai dari"**, lalu catatan anggotanya yang relevan lewat `brain.py read NAMA` (atau `--section`). Jangan memotong keluaran dengan `head` atau `tail`: bagian yang terpotong bisa memuat aturan penentu.
+3. **Aksi berefek samping** melewati tabel "Pra-aksi" dulu.
+4. **Konvensi proyek menang atas bawaan kit.** Bila repo sudah punya strategi (ADR, CONTRIBUTING, riwayat commit), ikuti itu; kit hanya mengusulkan bila belum ada.
+5. Setelah selesai, tulis capture (H4, H6).
+
+## Pra-aksi: apa yang wajib dicek
+| Aksi | Cek dulu | Gerbang |
+|---|---|---|
+| Buat branch, commit, push, MR | `git status`, `git log --oneline`, `git branch -a`, `docs/adr/`, CONTRIBUTING; `git config user.name` dan `user.email` (kosong: tanya, jangan setel sendiri) | `Git management`, H17 sampai H19; konfirmasi per aksi |
+| Ubah database produksi | backup terbaru dengan restore terbukti, uji di lingkungan setara, rencana rollback | `Administrasi database (DBA)`, H16 |
+| Deploy, restart, ubah infrastruktur | lingkungan, data persisten, rahasia | `DevOps - aturan kerja asisten`; konfirmasi per aksi |
+| Mengutip regulasi | kolom `verified` berupa tanggal | catatan regulasi, bukan ingatan |
+| Menghapus atau menimpa file, folder, resource | lihat dulu targetnya; cari tautan masuk lewat graf | H24; konfirmasi pemilik |
+| Memindai folder atau kode | sebut foldernya dan alasannya | H2; konfirmasi pemilik |
+| Mengirim sesuatu keluar (PR, pesan, unggahan) | isi, penerima, tujuan | konfirmasi per aksi |
+
+Sesi dibuka dari luar akar proyek berarti CLAUDE.md, hook, dan pagar izin tidak aktif: lihat `Memakai kit dari folder lain`.
 
 ## Tugas lawan hub
 | Tugas | Hub | Mulai dari |
