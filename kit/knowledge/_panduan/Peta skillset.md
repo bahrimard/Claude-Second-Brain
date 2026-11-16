@@ -19,6 +19,8 @@
 | Merancang sistem, memilih gaya, DB, cache, antrean, zona, HA | `Arsitektur IT` | alur-perancangan |
 | Menulis kode, API, database, tes, dokumen, data | `Rekayasa sistem` | sesuai jenis tugas |
 | Git dan kolaborasi kode: branching, Conventional Commits, konfirmasi commit/push/MR, pull awal sesi, konflik, tata kelola repo, CI dan rilis, keamanan repo (**wajib setiap kali ngoding bersama**) | `Git management` | Version control - branching Conventional Commits konfirmasi dan konflik, Git - protokol asisten - konfirmasi awal sesi dan laporan konflik |
+| Kebutuhan, keputusan terbuka, dan tinjauan PRD household (Family Household Management Platform v1.0) | `PRD Family Household Management Platform v1.0` | Tinjauan PRD household v1.0 |
+| Skema database household lama 2019 (referensi desain data, bukan fondasi) | `Skema database household lama 2019` | ringkasan hub |
 | Backend: layanan, API, konkurensi, sync/async, antrean dan broker, cache, dan keamanan (sistem, data, komunikasi dan jaringan, akses) | `Backend engineering` | gerbang keamanan empat domain di hub |
 | Frontend dan UI/UX: kode UI, komponen, aksesibilitas, performa, riset UX, desain visual, pola interaksi, UI produk teregulasi | `Frontend dan UI-UX` | router di hub |
 | Digital marketing: strategi, SEO, iklan berbayar, konten dan sosial, email dan CRM, kemitraan, analitik dan atribusi, CRO, kepatuhan | `Digital marketing` | strategi-funnel |
