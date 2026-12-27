@@ -54,5 +54,10 @@ relates: [2026-11-20 Hasil gelombang perbaikan household 2026-11-20]
 - Dilihat di browser pada app lokal (frontend di-build ulang, `optimize:clear`): email di Mailpit dan halaman Rumah tangga benar. Worker dan scheduler tidak di-restart setelah PR 16 (email verifikasi tidak lewat antrean).
 - Error konsol `/sw.js` belum ditelusuri di Chrome.
 
+**Update 2026-12-27: telusur error service worker (pemilik meminta cek di Chrome)**
+- **Belum dicek di Chrome**: ekstensi Claude in Chrome tidak terhubung saat diminta.
+- Bukti dari sisi server: `/sw.js` 200, `Content-Type: application/javascript`, `nosniff`, sintaks valid (`node --check`).
+- Bukti dari browser pane (Chrome 156 tertanam di aplikasi Claude): `isSecureContext` true, `fetch('/sw.js')` 200, tetapi `navigator.serviceWorker.register('/sw.js')` gagal "An unknown error occurred when fetching the script" dan tidak ada registrasi. **Dugaan (belum terbukti)**: batasan browser pane terhadap pengambilan skrip service worker, bukan cacat aplikasi. Pembuktiannya tetap perlu Chrome biasa (DevTools > Application > Service workers).
+
 ## Tindak lanjut saat review
 Gabungkan ke area Jaminan kualitas household (A-5-MB) sebagai standar "tes tidak memakai tanggal tetap di masa depan"; sisanya arsip (CI sudah hijau).
