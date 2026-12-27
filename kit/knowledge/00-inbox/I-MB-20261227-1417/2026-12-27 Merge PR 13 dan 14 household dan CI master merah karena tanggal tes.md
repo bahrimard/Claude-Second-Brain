@@ -6,7 +6,7 @@ type: capture
 status: mentah
 source: hasil
 updated: 2026-12-27
-summary: PR 13, 14, dan 15 sudah di master (ac9a164). CI master sempat merah 2026-12-27 karena tes bergantung pada tanggal tetap Desember 2026; diperbaiki lewat PR 15 dan CI master hijau lagi. Sudah deploy lokal 2026-12-27 (app di localhost:8080).
+summary: PR 13 sampai 15 sudah di master (ac9a164). CI master sempat merah karena tes bertanggal tetap Desember 2026, diperbaiki PR 15. Deploy lokal 2026-12-27, app di localhost:8080.
 relates: [2026-11-20 Hasil gelombang perbaikan household 2026-11-20]
 ---
 #ci #tanggal-tes #kalender #ekspor
