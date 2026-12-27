@@ -6,7 +6,7 @@ type: capture
 status: mentah
 source: hasil
 updated: 2026-12-27
-summary: PR 13, 14, dan 15 sudah di master (ac9a164). CI master sempat merah 2026-12-27 karena tes bergantung pada tanggal tetap Desember 2026; diperbaiki lewat PR 15 dan CI master hijau lagi. Belum deploy.
+summary: PR 13, 14, dan 15 sudah di master (ac9a164). CI master sempat merah 2026-12-27 karena tes bergantung pada tanggal tetap Desember 2026; diperbaiki lewat PR 15 dan CI master hijau lagi. Sudah deploy lokal 2026-12-27 (app di localhost:8080).
 relates: [2026-11-20 Hasil gelombang perbaikan household 2026-11-20]
 ---
 #ci #tanggal-tes #kalender #ekspor
@@ -26,7 +26,6 @@ relates: [2026-11-20 Hasil gelombang perbaikan household 2026-11-20]
 - `git fetch`/`pull` ke GitHub dari mesin ini gagal lewat backend schannel ("server closed abruptly", `CRYPT_E_REVOCATION_OFFLINE`). Berhasil dengan `git -c http.sslBackend=openssl -c http.version=HTTP/1.1` ditambah credential helper `gh`. `gh` (API) tidak terpengaruh.
 
 **Masih terbuka dari catatan 2026-11-20**
-- Deploy kode PR 11 sampai 14 ke app lokal dan migrasi `2026_01_01_000071` (status di DB dev belum dipastikan ulang).
 - Lima worktree cabang yang sudah merge belum dibersihkan.
 - Tulis objek Laravel ke MinIO, tampilan layout A dan kode pos di browser, verifikasi 1.721 baris kode pos fuzzy.
 
@@ -34,6 +33,12 @@ relates: [2026-11-20 Hasil gelombang perbaikan household 2026-11-20]
 - PR 15 (`fix/tes-tanggal-kedaluwarsa`, merge `ac9a164`): hanya tiga berkas tes. `remind_at` di `AccountDeletionLifecycleTest` dan `CrossHouseholdIdorTest` jadi relatif (30 hari dari sekarang). CI PR dan CI `master` (run 52075361375) hijau. Tes tidak dijalankan lokal (Docker mati).
 - **Koreksi dugaan**: kegagalan `Planning/IntegrationTest` baris 94 bukan soal pengingat. Tes itu memakai awal "besok" tetapi akhir bawaan `makeEvent` tetap `2026-12-10T21:00`, jadi "Waktu selesai tidak boleh sebelum waktu mulai" sejak 2026-12-10. Diperbaiki dengan `ends_at => null`.
 - **Sisa risiko**: banyak tes lain masih memakai tanggal tetap Desember 2026 (acara, aktivitas); semuanya lulus hari ini karena tidak divalidasi "harus di masa depan". Bawaan `makeEvent` dan `payload` di `PlanningTestCase` tetap bertanggal tetap.
+
+**Update 2026-12-27: deploy lokal (pemilik meminta "deploy ke lokal")**
+- Docker Desktop dinyalakan lewat `docker desktop start` (`Start-Process` dari sesi tidak membuat prosesnya bertahan). Stack `docker compose up -d` dari repo utama, `master` di `ac9a164` (PR 11 sampai 15).
+- Build frontend ulang (`app-CrtNJftZ.css`, `app-DSYvmWbY.js`, tersaji di `/login`). Migrasi `2026_01_01_000071` (indeks kode pos) DONE sebagai www-data; tidak ada migrasi tertunda. `optimize:clear`, restart worker dan scheduler. `composer.lock` dan `package-lock.json` tidak berubah sejak deploy 2026-11-21.
+- **Endpoint aktif**: aplikasi `http://localhost:8080` (`/login` 200, `/up` 200), konsol MinIO `http://localhost:9001` (200, healthy), Mailpit `http://localhost:8025` (200). Rute kode pos terdaftar (`reference/postal-codes/{postal}`, `reference/regions/{code}/postal-codes`, dan versi `api/v1`). `ref_postal_codes` berisi 82.835 baris.
+- Belum: tampilan (layout A, isian kode pos, kalender, dokumen warisan) belum dilihat di browser setelah login; tulis objek Laravel ke MinIO belum diuji. `bootstrap/cache/packages.php` dan `services.php` milik root (belum menimbulkan masalah; pantau bila muncul 500).
 
 ## Tindak lanjut saat review
 Gabungkan ke area Jaminan kualitas household (A-5-MB) sebagai standar "tes tidak memakai tanggal tetap di masa depan"; sisanya arsip (CI sudah hijau).
