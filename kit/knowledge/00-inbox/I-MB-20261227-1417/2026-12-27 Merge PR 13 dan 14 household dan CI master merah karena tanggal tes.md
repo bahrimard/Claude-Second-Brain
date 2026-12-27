@@ -40,5 +40,12 @@ relates: [2026-11-20 Hasil gelombang perbaikan household 2026-11-20]
 - **Endpoint aktif**: aplikasi `http://localhost:8080` (`/login` 200, `/up` 200), konsol MinIO `http://localhost:9001` (200, healthy), Mailpit `http://localhost:8025` (200). Rute kode pos terdaftar (`reference/postal-codes/{postal}`, `reference/regions/{code}/postal-codes`, dan versi `api/v1`). `ref_postal_codes` berisi 82.835 baris.
 - Belum: tampilan (layout A, isian kode pos, kalender, dokumen warisan) belum dilihat di browser setelah login; tulis objek Laravel ke MinIO belum diuji. `bootstrap/cache/packages.php` dan `services.php` milik root (belum menimbulkan masalah; pantau bila muncul 500).
 
+**Update 2026-12-27: cek tampilan di browser (pemilik meminta "cek tampilannya di browser")**
+- Dicek di app lokal `ac9a164` lewat browser pane, lebar desktop dan ponsel 375px, dengan akun uji baru (`uji.tampilan@household.test`, sandi di `storage/app/akun-uji-lokal.txt` yang gitignored; diverifikasi lewat tautan di Mailpit).
+- **Lolos**: form buat rumah tangga berurutan Negara, Kode pos, wilayah; ketik `40115` mengisi Jawa Barat, Kota Bandung, Bandung Wetan, Citarum dan tersimpan; detail rumah tangga layout A (panel Ringkasan dan Aksi di samping pada desktop, satu kolom di ponsel); kalender bulan muat di 375px tanpa scroll horizontal, acara tampil sebagai titik; pengulangan tampil sebagai kalimat ("Setiap minggu pada Senin dan Rabu"); kategori dokumen berbahasa Indonesia (Identitas, Hukum, Keuangan, Medis, Warisan, Lainnya).
+- **Temuan kecil**: subjek email verifikasi masih bahasa Inggris ("Verify your email address"); ubin Wilayah di panel Ringkasan memakai huruf besar tebal sehingga nama wilayah panjang jadi empat baris; konsol browser pane mencatat "An unknown error occurred when fetching the script" di tiap halaman (pendaftaran `/sw.js`, padahal berkasnya 200; **dugaan**: batasan browser pane, belum dicek di Chrome).
+- **Belum diuji**: arah sebaliknya (pilih wilayah lalu pilih kode pos), unggah dokumen (jadi tulis ke MinIO tetap belum terbukti), baris undangan, dialog konfirmasi, ekspor.
+- Data uji tertinggal di DB dev: akun uji, rumah tangga "Keluarga Uji Tampilan", acara "Senam pagi uji".
+
 ## Tindak lanjut saat review
 Gabungkan ke area Jaminan kualitas household (A-5-MB) sebagai standar "tes tidak memakai tanggal tetap di masa depan"; sisanya arsip (CI sudah hijau).
