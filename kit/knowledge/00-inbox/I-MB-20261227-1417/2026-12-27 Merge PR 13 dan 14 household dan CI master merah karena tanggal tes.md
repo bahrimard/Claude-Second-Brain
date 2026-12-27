@@ -6,14 +6,14 @@ type: capture
 status: mentah
 source: hasil
 updated: 2026-12-27
-summary: PR 13 dan 14 sudah di master (9c4ef9d). CI master merah sejak 2026-12-27 karena empat tes memakai tanggal tetap Desember 2026 yang sudah lewat, bukan karena isi PR 14. Belum diperbaiki.
+summary: PR 13, 14, dan 15 sudah di master (ac9a164). CI master sempat merah 2026-12-27 karena tes bergantung pada tanggal tetap Desember 2026; diperbaiki lewat PR 15 dan CI master hijau lagi. Belum deploy.
 relates: [2026-11-20 Hasil gelombang perbaikan household 2026-11-20]
 ---
 #ci #tanggal-tes #kalender #ekspor
 ## Inti
 - **Pemilik memutuskan** (2026-12-27): merge PR 14 (`fix/dokumen-laporan-polish`: ekspor tidak di-cache bersama, label kategori dokumen warisan berbahasa Indonesia). Merge commit `9c4ef9d`. PR 13 (`fix/calendar-ui-polish`) sudah merge 2026-11-26 (`b6605bc`). `master` lokal sudah disamakan dengan `origin/master`.
 - **CI `master` merah setelah merge** (run 52073465375): 1161 tes, 1 error dan 3 gagal. CI PR 14 sendiri hijau pada 2026-11-26. **Hasil pemeriksaan**: penyebabnya tanggal tetap di tes yang kini di masa lalu (pesan "Waktu pengingat harus di masa depan."), bukan perubahan PR 14 (PR 14 tidak menyentuh modul Planning atau tes skenario).
-- **Belum diperbaiki.** Belum deploy; Docker Desktop mati saat pemeriksaan, jadi aplikasi lokal tidak berjalan.
+- **Sudah diperbaiki lewat PR 15** (lihat update di bawah). Belum deploy; Docker Desktop mati saat pemeriksaan, jadi aplikasi lokal tidak berjalan.
 
 ## Mentah
 **Tes yang gagal dan tanggalnya**
@@ -30,5 +30,10 @@ relates: [2026-11-20 Hasil gelombang perbaikan household 2026-11-20]
 - Lima worktree cabang yang sudah merge belum dibersihkan.
 - Tulis objek Laravel ke MinIO, tampilan layout A dan kode pos di browser, verifikasi 1.721 baris kode pos fuzzy.
 
+**Update 2026-12-27: perbaikan lewat PR 15 (pemilik memutuskan "Perbaiki tesnya")**
+- PR 15 (`fix/tes-tanggal-kedaluwarsa`, merge `ac9a164`): hanya tiga berkas tes. `remind_at` di `AccountDeletionLifecycleTest` dan `CrossHouseholdIdorTest` jadi relatif (30 hari dari sekarang). CI PR dan CI `master` (run 52075361375) hijau. Tes tidak dijalankan lokal (Docker mati).
+- **Koreksi dugaan**: kegagalan `Planning/IntegrationTest` baris 94 bukan soal pengingat. Tes itu memakai awal "besok" tetapi akhir bawaan `makeEvent` tetap `2026-12-10T21:00`, jadi "Waktu selesai tidak boleh sebelum waktu mulai" sejak 2026-12-10. Diperbaiki dengan `ends_at => null`.
+- **Sisa risiko**: banyak tes lain masih memakai tanggal tetap Desember 2026 (acara, aktivitas); semuanya lulus hari ini karena tidak divalidasi "harus di masa depan". Bawaan `makeEvent` dan `payload` di `PlanningTestCase` tetap bertanggal tetap.
+
 ## Tindak lanjut saat review
-Gabungkan ke area Jaminan kualitas household (A-5-MB) sebagai standar "tes tidak memakai tanggal tetap di masa depan"; sisanya arsip setelah CI hijau lagi.
+Gabungkan ke area Jaminan kualitas household (A-5-MB) sebagai standar "tes tidak memakai tanggal tetap di masa depan"; sisanya arsip (CI sudah hijau).
