@@ -6,7 +6,7 @@ type: capture
 status: mentah
 source: hasil
 updated: 2026-12-27
-summary: PR 13 sampai 15 sudah di master (ac9a164). CI master sempat merah karena tes bertanggal tetap Desember 2026, diperbaiki PR 15. Deploy lokal 2026-12-27, app di localhost:8080.
+summary: PR 13 sampai 16 sudah di master (bf9692d), CI hijau. CI sempat merah karena tes bertanggal tetap (PR 15). Deploy lokal dan cek tampilan 2026-12-27; app di localhost:8080.
 relates: [2026-11-20 Hasil gelombang perbaikan household 2026-11-20]
 ---
 #ci #tanggal-tes #kalender #ekspor
@@ -46,6 +46,13 @@ relates: [2026-11-20 Hasil gelombang perbaikan household 2026-11-20]
 - **Temuan kecil**: subjek email verifikasi masih bahasa Inggris ("Verify your email address"); ubin Wilayah di panel Ringkasan memakai huruf besar tebal sehingga nama wilayah panjang jadi empat baris; konsol browser pane mencatat "An unknown error occurred when fetching the script" di tiap halaman (pendaftaran `/sw.js`, padahal berkasnya 200; **dugaan**: batasan browser pane, belum dicek di Chrome).
 - **Belum diuji**: arah sebaliknya (pilih wilayah lalu pilih kode pos), unggah dokumen (jadi tulis ke MinIO tetap belum terbukti), baris undangan, dialog konfirmasi, ekspor.
 - Data uji tertinggal di DB dev: akun uji, rumah tangga "Keluarga Uji Tampilan", acara "Senam pagi uji".
+
+**Update 2026-12-27: PR 16, dua temuan tampilan diperbaiki (pemilik memutuskan "Perbaiki keduanya")**
+- PR 16 (`fix/email-verifikasi-dan-ubin-wilayah`, merge `bf9692d`), CI PR dan CI `master` (run 52080078362) hijau.
+- Email verifikasi: `VerifyEmail::toMailUsing` di `IdentityServiceProvider` dengan templat `identity::mail.verify-email`; subjek "Verifikasi alamat email Anda", seluruh isi berbahasa Indonesia. Tes baru `test_email_verifikasi_berbahasa_indonesia`. `APP_LOCALE` tetap `en` (**usulan asisten**: tidak diubah supaya pesan validasi dan format lain tidak ikut berubah).
+- Ubin Ringkasan: selektor jadi `.stat dd.hh-stat-text` karena `.hh-stat-text` kalah spesifisitas dari `.stat dd`; Zona waktu dan Wilayah kini 1rem.
+- Dilihat di browser pada app lokal (frontend di-build ulang, `optimize:clear`): email di Mailpit dan halaman Rumah tangga benar. Worker dan scheduler tidak di-restart setelah PR 16 (email verifikasi tidak lewat antrean).
+- Error konsol `/sw.js` belum ditelusuri di Chrome.
 
 ## Tindak lanjut saat review
 Gabungkan ke area Jaminan kualitas household (A-5-MB) sebagai standar "tes tidak memakai tanggal tetap di masa depan"; sisanya arsip (CI sudah hijau).
